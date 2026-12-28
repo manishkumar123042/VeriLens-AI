@@ -1,6 +1,6 @@
 # VeriLens AI
 
-Steps 01–05 of a beginner computer vision project. Inspect photos and prepare CIFAKE for experiments. No trained detector or authenticity claims.
+Computer vision project. Inspect photos and prepare CIFAKE for experiments. No trained detector or authenticity claims.
 
 ## Windows PowerShell
 
@@ -26,12 +26,4 @@ Stop Streamlit with Ctrl+C or open another activated terminal. Review the [CIFAK
     python -m streamlit run app.py
 
 The dashboard reads data/dataset_index.csv. The cleaning page reads reports/cleaning_report.csv. Review exclusions in reports/rejected_images.csv before using data/processed/clean_dataset.csv. Regenerate the index and report if files move. Never publish local paths or the dataset. Keep test data reserved and split validation from training before augmentation.
-
-## Interview guide
-
-- Why measure MSE? It averages squared pixel errors between the original and decoded JPEG. PSNR expresses the relationship in decibels. Neither establishes authenticity.
-- Why float32? Subtracting unsigned bytes can wrap around. Convert before subtraction.
-- Why hash RGB bytes? Identical decoded 32 × 32 images can have different filenames or metadata. Recompression and cropping can evade this exact match.
-- How is leakage handled? Keep one test copy and exclude matching training copies. Exclude all conflicting labels for review. Record every exclusion without deleting images.
-- Why check another dataset? A classifier can learn source or compression differences. Compare held-out performance across generators before claiming generalization.
-- What remains? Train and evaluate the CNN, then test robustness, uncertainty, Grad-CAM and separate facial video models.
+.
